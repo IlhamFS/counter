@@ -1,0 +1,23 @@
+Here's a full reference set of 6 screens for Claude Code:
+Main screens
+
+Screen 1 — Home with generic counter. Shows the recent counter strip at the top, a large monospace number, step size control, TAP button, and Reset / Save actions.
+Screen 2 — Home with a custom counter. Same layout but the number turns purple and a progress bar appears below with a percentage.
+
+Secondary screens
+
+Screen 3 — Saved counters list. Grouped by date, mini progress bars for goal-based counters, green "✓ Done" badge for completed ones.
+Screen 4 — Goal reached state. Number turns green, progress bar fills, counter locks with a completion message and Reset / Go to list actions.
+
+Overlays / sheets
+
+Screen 5 — Save sheet. Bottom sheet over a dimmed background, name input with cursor, shows the current count in the save button.
+Screen 6 — Create custom counter sheet. Fields for name, max count, and step size with a live preview summary.
+
+Key design decisions to pass to Claude Code:
+
+Font: DM Sans + DM Mono for the counter number
+Accent color: #4A3F8C (purple) for interactive / goal elements, #1D9E75 (green) for completion
+Bottom navigation: 2 tabs — Counter and Saved
+Recent strip: horizontally scrollable chips above the counter on the home screen
+Progress bar only renders when a max goal is set

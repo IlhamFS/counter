@@ -2,17 +2,5 @@
 //  Item.swift
 //  counter
 //
-//  Created by Ilham Fathy Saputra on 22/03/2026.
+//  Replaced by Counter.swift
 //
-
-import Foundation
-import SwiftData
-
-@Model
-final class Item {
-    var timestamp: Date
-    
-    init(timestamp: Date) {
-        self.timestamp = timestamp
-    }
-}

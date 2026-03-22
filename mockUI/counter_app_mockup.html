@@ -1,0 +1,806 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+  :root {
+    --bg: #F5F3EF;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE8;
+    --accent: #1A1A1A;
+    --accent2: #4A3F8C;
+    --accent3: #7C6FCD;
+    --muted: #9A9490;
+    --border: rgba(0,0,0,0.08);
+    --danger: #D85A30;
+    --success: #1D9E75;
+    --ff: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); font-family: var(--ff); }
+
+  .stage {
+    padding: 2rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .phone {
+    width: 320px;
+    background: var(--surface);
+    border-radius: 40px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 12px 48px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .notch {
+    height: 38px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .notch-pill {
+    width: 80px;
+    height: 20px;
+    background: #111;
+    border-radius: 20px;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 20px 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .screen-body {
+    padding: 0 20px 32px;
+    min-height: 560px;
+  }
+
+  /* NAV BAR */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0 10px;
+  }
+  .nav-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* COUNTER DISPLAY */
+  .counter-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+  .counter-name {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .counter-number {
+    font-family: var(--mono);
+    font-size: 88px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .counter-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent2);
+    border-radius: 4px;
+  }
+
+  /* TAP BUTTON */
+  .tap-btn {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 2rem auto 0;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    gap: 4px;
+  }
+  .tap-btn svg { opacity: 0.6; }
+
+  /* ACTION ROW */
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+  .action-btn {
+    flex: 1;
+    height: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    font-family: var(--ff);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .action-btn.accent {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 6px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+  .bnav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: var(--border-radius-md, 8px);
+  }
+  .bnav-item.active { color: var(--accent2); }
+  .bnav-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent2);
+    margin-top: 2px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+  }
+
+  /* LIST */
+  .list-section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 16px 0 8px;
+  }
+  .counter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .counter-row:last-child { border-bottom: none; }
+  .row-left { display: flex; flex-direction: column; gap: 2px; }
+  .row-name { font-size: 14px; font-weight: 500; color: var(--accent); }
+  .row-meta { font-size: 11px; color: var(--muted); }
+  .row-count {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--accent2);
+  }
+  .row-count.done { color: var(--success); }
+
+  /* BADGE */
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: #EEF0FB;
+    color: var(--accent2);
+  }
+  .badge.done { background: #E1F5EE; color: var(--success); }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: flex-end;
+    border-radius: 40px;
+    overflow: hidden;
+  }
+  .modal-sheet {
+    width: 100%;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 0 20px 28px;
+  }
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 12px auto 16px;
+  }
+  .sheet-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .field-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    padding: 0 12px;
+    font-family: var(--ff);
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+  }
+  .field-input.active {
+    border-color: var(--accent2);
+    background: #fff;
+  }
+  .field-row { display: flex; gap: 10px; }
+  .field-row > div { flex: 1; }
+  .sheet-btn {
+    width: 100%;
+    height: 44px;
+    border-radius: 22px;
+    background: var(--accent2);
+    color: #fff;
+    font-family: var(--ff);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    margin-top: 4px;
+  }
+  .sheet-btn.secondary {
+    background: var(--surface2);
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  /* COMPLETION */
+  .completion-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2.5rem;
+    gap: 8px;
+  }
+  .completion-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #E1F5EE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+  .completion-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.5rem;
+  }
+  .completion-sub {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* STEP INDICATOR */
+  .step-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 12px;
+  }
+  .step-label { font-size: 12px; color: var(--muted); }
+  .step-val { font-family: var(--mono); font-size: 14px; color: var(--accent); font-weight: 400; }
+  .step-controls { display: flex; gap: 8px; align-items: center; }
+  .step-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .screens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    justify-content: center;
+  }
+  .screen-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  /* RECENT STRIP */
+  .recent-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-top: 6px;
+    scrollbar-width: none;
+  }
+  .recent-chip {
+    flex-shrink: 0;
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 90px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+  .recent-chip.active {
+    background: #EEF0FB;
+    border-color: var(--accent3);
+  }
+  .chip-name { font-size: 11px; font-weight: 500; color: var(--accent); }
+  .chip-count { font-family: var(--mono); font-size: 18px; color: var(--accent2); }
+</style>
+
+<div class="stage">
+
+  <!-- ROW 1: MAIN SCREENS -->
+  <div>
+    <div class="section-label">Main screens</div>
+    <div class="screens-grid">
+
+      <!-- SCREEN 1: Main Counter (generic) -->
+      <div class="screen-wrap">
+        <div class="section-label">1 · home — generic counter</div>
+        <div class="phone">
+          <div class="notch"><div class="notch-pill"></div></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-body" style="display:flex;flex-direction:column;min-height:560px">
+            <div class="nav">
+              <div style="font-size:18px;font-weight:500;color:var(--accent)">Counter</div>
+              <div style="display:flex;gap:8px">
+                <div class="nav-btn">☰</div>
+              </div>
+            </div>
+
+            <!-- Recent strip -->
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:500;letter-spacing:.06em;text-transform:uppercase">Recent</div>
+            <div class="recent-strip">
+              <div class="recent-chip active"><div class="chip-name">Steps</div><div class="chip-count">247</div></div>
+              <div class="recent-chip"><div class="chip-name">Push-ups</div><div class="chip-count">50</div></div>
+              <div class="recent-chip"><div class="chip-name">Water</div><div class="chip-count">6</div></div>
+              <div class="recent-chip"><div class="chip-name">Laps</div><div class="chip-count">12</div></div>
+            </div>
+
+            <div class="counter-area">
+              <div class="counter-name">Generic counter</div>
+              <div class="counter-number">247</div>
+              <div class="counter-sub">step +1</div>
+            </div>
+
+            <div class="step-row">
+              <div>
+                <div class="step-label">Step size</div>
+              </div>
+              <div class="step-controls">
+                <div class="step-btn">−</div>
+                <span class="step-val">1</span>
+                <div class="step-btn">+</div>
+              </div>
+            </div>
+
+            <div class="tap-btn" style="width:130px;height:130px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              TAP
+            </div>
+
+            <div class="action-row">
+              <div class="action-btn">↺ Reset</div>
+              <div class="action-btn accent">⊕ Save</div>
+            </div>
+
+            <div style="flex:1"></div>
+            <div class="bottom-nav">
+              <div class="bnav-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Counter
+                <div class="bnav-dot"></div>
+              </div>
+              <div class="bnav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+                Saved
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Custom counter with progress -->
+      <div class="screen-wrap">
+        <div class="section-label">2 · home — custom counter</div>
+        <div class="phone">
+          <div class="notch"><div class="notch-pill"></div></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-body" style="display:flex;flex-direction:column;min-height:560px">
+            <div class="nav">
+              <div style="font-size:18px;font-weight:500;color:var(--accent)">Counter</div>
+              <div style="display:flex;gap:8px"><div class="nav-btn">☰</div></div>
+            </div>
+
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:500;letter-spacing:.06em;text-transform:uppercase">Recent</div>
+            <div class="recent-strip">
+              <div class="recent-chip"><div class="chip-name">Steps</div><div class="chip-count">247</div></div>
+              <div class="recent-chip active"><div class="chip-name">Push-ups</div><div class="chip-count">50</div></div>
+              <div class="recent-chip"><div class="chip-name">Water</div><div class="chip-count">6</div></div>
+            </div>
+
+            <div class="counter-area">
+              <div class="counter-name">Push-up challenge</div>
+              <div class="counter-number" style="color:var(--accent2)">68</div>
+              <div class="counter-sub">of 100 goal</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>Progress</span>
+                <span style="color:var(--accent2);font-weight:500">68%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:68%"></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div><div class="step-label">Step size</div></div>
+              <div class="step-controls">
+                <div class="step-btn">−</div>
+                <span class="step-val">1</span>
+                <div class="step-btn">+</div>
+              </div>
+            </div>
+
+            <div class="tap-btn" style="width:130px;height:130px;background:var(--accent2)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              TAP
+            </div>
+
+            <div class="action-row">
+              <div class="action-btn">↺ Reset</div>
+              <div class="action-btn accent">⊕ Save</div>
+            </div>
+
+            <div style="flex:1"></div>
+            <div class="bottom-nav">
+              <div class="bnav-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Counter
+                <div class="bnav-dot"></div>
+              </div>
+              <div class="bnav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+                Saved
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROW 2: LIST + COMPLETION -->
+  <div>
+    <div class="section-label">Secondary screens</div>
+    <div class="screens-grid">
+
+      <!-- SCREEN 3: Saved List -->
+      <div class="screen-wrap">
+        <div class="section-label">3 · saved counters list</div>
+        <div class="phone">
+          <div class="notch"><div class="notch-pill"></div></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-body" style="min-height:560px">
+            <div class="nav">
+              <div style="font-size:18px;font-weight:500;color:var(--accent)">Saved</div>
+              <div class="nav-btn" style="background:var(--accent2);color:#fff;border-radius:50%">+</div>
+            </div>
+
+            <div class="list-section-label">Today — Mar 22</div>
+            <div class="counter-row">
+              <div class="row-left">
+                <div class="row-name">Push-up challenge <span class="badge">Goal: 100</span></div>
+                <div class="row-meta">Last updated 2h ago · step +1</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+                <div class="row-count">68</div>
+                <div style="width:60px;height:3px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="width:68%;height:100%;background:var(--accent2);border-radius:3px"></div></div>
+              </div>
+            </div>
+            <div class="counter-row">
+              <div class="row-left">
+                <div class="row-name">Water intake <span class="badge">Goal: 8</span></div>
+                <div class="row-meta">Last updated 4h ago · step +1</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+                <div class="row-count">6</div>
+                <div style="width:60px;height:3px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="width:75%;height:100%;background:var(--accent2);border-radius:3px"></div></div>
+              </div>
+            </div>
+            <div class="counter-row">
+              <div class="row-left">
+                <div class="row-name">Steps</div>
+                <div class="row-meta">Last updated 30m ago · step +1</div>
+              </div>
+              <div class="row-count">247</div>
+            </div>
+
+            <div class="list-section-label">Yesterday — Mar 21</div>
+            <div class="counter-row">
+              <div class="row-left">
+                <div class="row-name">Laps <span class="badge done">✓ Done</span></div>
+                <div class="row-meta">Completed · goal: 12</div>
+              </div>
+              <div class="row-count done">12</div>
+            </div>
+            <div class="counter-row">
+              <div class="row-left">
+                <div class="row-name">Squats</div>
+                <div class="row-meta">step +5</div>
+              </div>
+              <div class="row-count">85</div>
+            </div>
+
+            <div class="list-section-label">Mar 20</div>
+            <div class="counter-row">
+              <div class="row-left">
+                <div class="row-name">Meditation mins <span class="badge done">✓ Done</span></div>
+                <div class="row-meta">Completed · goal: 30</div>
+              </div>
+              <div class="row-count done">30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Completion state -->
+      <div class="screen-wrap">
+        <div class="section-label">4 · goal reached</div>
+        <div class="phone">
+          <div class="notch"><div class="notch-pill"></div></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-body" style="display:flex;flex-direction:column;min-height:560px">
+            <div class="nav">
+              <div style="font-size:18px;font-weight:500;color:var(--accent)">Counter</div>
+              <div style="display:flex;gap:8px"><div class="nav-btn">☰</div></div>
+            </div>
+
+            <div class="counter-area" style="margin-top:1rem">
+              <div class="counter-name">Push-up challenge</div>
+              <div class="counter-number" style="color:var(--success)">100</div>
+              <div class="counter-sub">of 100 goal</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>Progress</span>
+                <span style="color:var(--success);font-weight:500">100%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:100%;background:var(--success)"></div>
+              </div>
+            </div>
+
+            <div class="completion-area">
+              <div class="completion-ring">✓</div>
+              <div class="completion-title">Goal reached!</div>
+              <div class="completion-sub">You hit 100 push-ups.<br>Counter is now locked.</div>
+            </div>
+
+            <div style="flex:1"></div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:8px">
+              <div class="action-btn accent" style="height:44px;border-radius:22px;font-size:14px">↺ Reset & start over</div>
+              <div class="action-btn" style="height:44px;border-radius:22px;font-size:14px">☰ Go to saved list</div>
+            </div>
+
+            <div class="bottom-nav">
+              <div class="bnav-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Counter
+                <div class="bnav-dot"></div>
+              </div>
+              <div class="bnav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                Saved
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROW 3: MODALS -->
+  <div>
+    <div class="section-label">Overlays / sheets</div>
+    <div class="screens-grid">
+
+      <!-- SCREEN 5: Save sheet -->
+      <div class="screen-wrap">
+        <div class="section-label">5 · save counter sheet</div>
+        <div class="phone">
+          <div class="notch"><div class="notch-pill"></div></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-body" style="min-height:560px;position:relative;padding:0">
+            <!-- blurred bg -->
+            <div style="padding:20px;opacity:0.3">
+              <div style="font-size:18px;font-weight:500;margin-bottom:16px">Counter</div>
+              <div style="display:flex;justify-content:center;margin-top:40px">
+                <div style="font-family:var(--mono);font-size:88px;color:var(--accent)">42</div>
+              </div>
+            </div>
+            <div class="modal-overlay">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-title">Save counter</div>
+                <div class="field-label">Counter name</div>
+                <div class="field-input active">Push-up challenge<span style="display:inline-block;width:1.5px;height:16px;background:var(--accent2);margin-left:2px;vertical-align:middle"></span></div>
+                <button class="sheet-btn">Save — 42 counts</button>
+                <button class="sheet-btn secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: Create custom sheet -->
+      <div class="screen-wrap">
+        <div class="section-label">6 · create custom counter</div>
+        <div class="phone">
+          <div class="notch"><div class="notch-pill"></div></div>
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-body" style="min-height:560px;position:relative;padding:0">
+            <div style="padding:20px;opacity:0.3">
+              <div style="font-size:18px;font-weight:500;margin-bottom:16px">Saved</div>
+            </div>
+            <div class="modal-overlay">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-title">Create custom counter</div>
+
+                <div class="field-label">Counter name</div>
+                <div class="field-input active">Push-up challenge<span style="display:inline-block;width:1.5px;height:16px;background:var(--accent2);margin-left:2px;vertical-align:middle"></span></div>
+
+                <div class="field-row">
+                  <div>
+                    <div class="field-label">Max count (goal)</div>
+                    <div class="field-input">100</div>
+                  </div>
+                  <div>
+                    <div class="field-label">Step size</div>
+                    <div class="field-input">1</div>
+                  </div>
+                </div>
+
+                <div style="background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:14px">
+                  <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Preview</div>
+                  <div style="font-size:13px;color:var(--accent)">Count from <b>0</b> to <b>100</b>, +1 each tap</div>
+                </div>
+
+                <button class="sheet-btn">Create counter</button>
+                <button class="sheet-btn secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
